@@ -6,20 +6,21 @@ import tok "../tokens"
 Parser :: struct {
 	toks: [dynamic]tok.Token,
 	ntoks: u32,
-	ast: ^Node
+	tpos: u32,
+	ast: ^Node,
 }
 
 //need to think through more
-/*
+
 Node :: union {
 	Program,
+	Extern,
+	Extern_Tail,
 	Block,
-	Expr,
+	Bin_Expr,
 	Func_Tail,
 	Local_Tail,
 	Local_Decl,
-	Extern_Tail,
-	Extern,
 	Params,
 	Params_Tail,
 	Param,
@@ -27,6 +28,6 @@ Node :: union {
 	Ident,
 	Integer,
 }
-*/
+
 
 
