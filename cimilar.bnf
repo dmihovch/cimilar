@@ -11,7 +11,13 @@
 
 <function_tail> ::= <block> | ";"
 
-<block> ::= "{"  "}"
+<block> ::= "{" <statements> "}"
+
+<statements> ::= <statement> <statements_tail> | E
+
+<statement> ::= <local_declaration>
+
+<statements_tail> ::= <statement> <statements_tail> | E
 
 <type> ::= "int" |  "void"
 
@@ -21,12 +27,22 @@
 
 <params_tail> ::= "," <param> <params_tail> | E
 
+#will need if_stmt_function_call
+<function_call> ::= <ident> "(" <args> ")" ";"
 
+<args> ::= <arg> <args_tail> | E
+
+<arg> ::= <ident> | <literal>
+
+<args_tail> ::= <arg> "," <args_tail> | E
+
+<literal> ::= <integer> # or string, etc
 
 <local_declaration> ::= <type> <ident> <local_tail>
 
 <local_tail> ::= ";" | "=" <expression> ";"
 
+#need to think about semicolons
 
 <expression> ::= <ident> | <integer>
 
